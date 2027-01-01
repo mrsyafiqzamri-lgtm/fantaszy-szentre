@@ -15,6 +15,7 @@ on:
       - 'scripts/build_accuracy30.py'
       - 'scripts/promote_szxp30.py'
       - 'scripts/build_web_bundle.py'
+      - 'scripts/szxp4/**'
       - 'data/intelligence/manual-signals.json'
       - 'data-adapter.js'
       - 'app.js'
@@ -72,6 +73,10 @@ jobs:
 
       - name: Promote engine output to canonical website feed
         run: python scripts/promote_szxp30.py
+
+      - name: Refresh GW19 experimental model (fallback remains incumbent)
+        run: python scripts/szxp4/build_live.py
+        continue-on-error: true
 
       - name: Rebuild browser data bundles
         run: python scripts/build_web_bundle.py
