@@ -23,6 +23,9 @@ on:
       - 'accuracy-ui.js'
   schedule:
     - cron: '17 * * * *'
+    # Additional GW19 deadline refreshes (UTC, 1 Jan 2027; guarded by live GW check)
+    - cron: '47 17 1 1 *'
+    - cron: '7 18 1 1 *'
 
 permissions:
   contents: write
